@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <main>
+    <header>
+        <div class="logo-container">
+            <a href="/">
+                <img src="/images/Din stycketext (1).png" alt="logotyp" class="logo">
+            </a>
+            <form>
+                <button type="submit">Sök</button>
+                <input type="text">
+            </form>
+
+                <i class="fa-solid fa-basket-shopping"></i>
+                <i class="fa-solid fa-heart"></i>
+            </div>        
+       
+        <nav>
+            <ul>
+                <li><a href="#">Nyheter</a></li>
+                <li class="kategorier"><a href="#">Kategorier</a></li> <!-- Lägger till en klass för "Kategorier" -->
+                <li><a href="#">Topplistan</a></li>
+                <li><a href="#">Rea</a></li>
+                <li><a href="#">Kampanjer</a></li>
+            </ul>
+        </nav>       
+    </header>
+    
+    <section class="product-details">
+        <img src="<%= product.img %>" alt="<%= product.title %>">
+        <div class="text">
+            <h2><%= product.title %></h2>
+            <p>Höga stövlar i läder-imitation.<br>Klackhöjd 3cm, lätt fodrade.<br>Dragkedja på innerkanten.</p>
+            <p>Pris: 699 kr</p>
+            <form>
+                <button type="submit">Lägg i varukorg</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Dynamiskt listade liknande produkter -->
+    <h2>Liknande produkter</h2>
+    <section class="liknande-produkter">
+        <% similarProducts.forEach(similar => { %>
+            <div class="liknande-produkt">
+                <a href="/product-details/<%= similar.link %>">
+                    <img src="<%= similar.img %>" alt="<%= similar.title %>">
+                    <h2><%= similar.title %></h2>
+                    <p><%= similar.price %></p>
+                </a>
+            </div>
+        <% }); %>
+    </section>
+    
+            <div class="side-info">
+                <p><i class="fa-solid fa-earth-americas"></i> Gratis frakt och retur</p>
+                <p><i class="fa-solid fa-lock"></i> Säkra betalningar</p>
+                <p><i class="fa-solid fa-plane"></i> Expressfrakt</p>
+                <p><i class="fa-solid fa-calendar-day"></i> Nyheter varje dag</p>
+            </div>
+         </main>
+    <footer>
+        <!-- Accordion for mobile view -->
+    <div class="accordion d-md-none">
+        <details>
+            <summary>Mina sidor</summary>
+            <ul>
+                <li><a href="#">Mina ordrar</a></li>
+                <li><a href="#">Mitt konto</a></li>
+            </ul>
+        </details>
+        <details>
+            <summary>Shopping</summary>
+            <ul>
+                <li><a href="#">Vinterjackor</a></li>
+                <li><a href="#">Skor</a></li>
+                <li><a href="#">Stickat</a></li>
+                <li><a href="#">Byxor</a></li>
+            </ul>
+        </details>
+        <details>
+            <summary>Kundtjänst</summary>
+            <ul>
+                <li><a href="#">Returpolicy</a></li>
+                <li><a href="#">Integritetspolicy</a></li>
+            </ul>
+        </details>
+    </div>
+        <section class="footer-container">
+            <div class="Shopping-container footer-list">
+                <h3>Shopping</h3>
+                <ul>
+                    <li><a href="#">Vinterjackor</a></li>
+                    <li><a href="#">Skor</a></li>
+                    <li><a href="#">Stickat</a></li>
+                    <li><a href="#">Byxor</a></li>
+                </ul>
+            </div>
+    
+             <div class="mina-sidor-container footer-list">
+                <h3>Mina sidor</h3>
+                <ul>
+                    <li><a href="#">Mina ordrar</a></li>
+                    <li><a href="#">Mitt konto</a></li>
+                </ul>
+            </div>
+
+            <div class="kundtjänst-container footer-list">
+                <h3>Kundtjänst</h3>
+                <ul>
+                    <li><a href="#">Returpolicy</a></li>
+                    <li><a href="#">Integritetspolicy</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="footer">
+        <p>FreakyFashion & Co</p>
+        </div>
+  </footer>
+</body>
+</html>

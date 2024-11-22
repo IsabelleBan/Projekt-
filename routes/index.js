@@ -1,9 +1,114 @@
-var express = require('express');
-var router = express.Router();
+// index.js
+const express = require('express');
+const router = express.Router();
+const multer = require('multer');
+const path = require('path');
+const { addProduct, getProducts, generateSlug } = require('../db/db');
 
-/* GET home page. */
-router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+// Configure multer for file upload
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, 'public/uploads/') // Ensure this directory exists
+  },
+  filename: function (req, file, cb) {
+    cb(null, Date.now() + path.extname(file.originalname)) // Unique filename
+  }
+});
+
+const upload = multer({ storage: storage });
+
+// Homepage route
+router.get('/', (req, res) => {
+  try {
+    const homepageProducts = getProducts().filter(p => p.showOnHomepage === 1);
+    res.render('index', { products: homepageProducts });
+  } catch (err) {
+    console.error('Database error:', err);
+    res.status(500).send('Database error');
+  }
+});
+
+// Admin route
+router.get('/admin', (req, res) => {
+  try {
+    const products = getProducts();
+    res.render('admin', { products });
+  } catch (err) {
+    console.error('Database error:', err);
+    res.status(500).send('Database error');
+  }
+});
+
+// New product form route
+router.get('/new', (req, res) => {
+  res.render('new'); // Render the new product form (new.ejs)
+});
+
+// API route for adding a new product
+router.post('/api/products', upload.single('image'), (req, res) => {
+  try {
+    const { name, description, brand, sku, price, showOnHomepage } = req.body;
+    
+    // Check if an image was uploaded
+    const imagePath = req.file ? `/uploads/${req.file.filename}` : null;
+
+    // Prepare product data
+    const productData = {
+      name,
+      description,
+      brand,
+      sku,
+      price: parseFloat(price),
+      image: imagePath,
+      showOnHomepage: showOnHomepage ? 1 : 0, // Ensure it's a number
+      slug: generateSlug(name) // Generate slug from name
+    };
+
+    // Add product to database
+    const result = addProduct(productData);
+
+    res.status(201).json({ 
+      message: 'Product created successfully', 
+      productId: result.lastInsertRowid 
+    });
+  } catch (error) {
+    console.error('Error creating product:', error);
+    res.status(500).json({ 
+      error: 'Failed to create product',
+      details: error.message 
+    });
+  }
+});
+
+// Product details route
+router.get('/product-details/:slug', (req, res) => {
+  const slug = req.params.slug;
+
+  try {
+    // Find product with matching slug
+    const product = getProducts().find(p => p.slug === slug);
+
+    if (product) {
+      const similarProducts = getProducts()
+        .filter(p => p.showOnHomepage === 0 && p.id !== product.id)
+        .slice(0, 3);
+
+      res.render('product-details', { product, similarProducts });
+    } else {
+      res.status(404).send('Product not found');
+    }
+  } catch (err) {
+    console.error('Error fetching product details:', err);
+    res.status(500).send('Database error');
+  }
 });
 
 module.exports = router;
+
+
+
+
+
+
+
+

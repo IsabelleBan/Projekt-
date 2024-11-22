@@ -1,0 +1,117 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height:100%;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+header {
+    background-color: rgb(63, 62, 62);
+    padding: 20px;
+    text-align: left;
+    color: white;
+    border: 2px solid black;
+}
+
+.container-tabell {
+    display: flex;
+    flex: 1; /* Gör så att containern tar upp det återstående utrymmet (sidebar)*/
+}
+
+.sidebar {
+    width: 15%; /* 15% av bredden */
+    background-color: lightgray; /* Samma färg som headern för enhetlighet */
+    padding: 20px; /* Inre marginal */
+    margin-right: 30px; /* Avstånd till tabellen */
+    margin-bottom: 30px;
+    border: 2px solid black;
+    font-size: 20px;
+}
+
+.content {
+    flex: 1; /* Tar upp hela det återstående utrymmet (prislistan+h2, button)*/
+}
+
+.prislista {
+    display: grid;
+    grid-template-columns: 1fr 1fr 50px;
+    width: 100%; /* Använd hela bredden av det tillgängliga utrymmet */
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: left;
+    margin-top: 10px;
+}
+
+.prislista > div {
+    border: 1px solid black;
+    padding: 10px; /* Lägg till lite inre mellanrum för cellerna */
+    text-align: left; /* Centrera texten i cellerna */
+}
+
+.prislista > div:nth-child(-n+3) {
+    font-weight: bold; /* Markera första raden om du vill */
+    background-color: lightgray; /* Exempel på bakgrundsfärg för första raden */
+    padding: 5px; /* Minska padding för smalare rad */
+    font-size: 14px; /* Minska fontstorlek för första raden */
+}
+
+/* För att ändra bakgrundsfärg på Vita boots raden */
+.prislista > div:nth-child(7), /* Vita boots */
+.prislista > div:nth-child(8), /* 1TUL6 */
+.prislista > div:nth-child(9) { /* 699 */
+    background-color: lightgray; /* Ändra bakgrundsfärg */
+}
+
+
+.header-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%; /* Se till att den fyller hela bredden */
+    max-width: 700px; /* Anpassa detta till din prislistas bredd */
+    margin: 0 auto 20px; /* Centrerar innehållet horisontellt */
+}
+
+.button-link {
+    padding: 10px 20px;
+    background-color: lightgray; 
+    color: black;
+    text-decoration: none; /* Ta bort underline */
+    border-radius: 5px; 
+    text-align: center;
+    border: 1px solid black;
+}
+
+.button-link:hover {
+    background-color: darkgray; 
+}
+
+
+.container-side {
+    display: flex; /* Flexbox för att placera aside och form bredvid varandra */
+    flex: 1; /* Gör så att containern tar upp det återstående utrymmet (side-bar)*/
+}
+
+form label, form input, form textarea {
+    display: block; /* Tvingar varje element att hamna på en egen rad */
+}
+
+/* För checkboxarna och etiketter */
+form input[type="checkbox"] {
+    display: inline-block; /* Håll checkboxen på samma rad + kan justera */
+    margin-right: 5px; /* Lite utrymme mellan checkbox och etikett */
+}
+
+form label[for^="category"] {
+    display: inline-block; /* Håll texten bredvid checkboxen ? kan justera */ 
+    margin-right: 20px; /* Skapa avstånd mellan olika kategorier */
+}

@@ -1,3 +1,574 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Standardstilar för mobila enheter (upp till 640px) */
+body {
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: whitesmoke;
+}
+
+.logo {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.logo-container {
+    width: 100%;
+    flex-direction: column; 
+}
+
+.logo-container {
+    flex-direction: row; /* Behåller horisontell layout, logotyp till vänster följt av sök. */
+}
+
+form { 
+    flex-grow: 1; /* Stannar till vänster om logotyp. */
+    justify-content: flex-start; /* Sökrutan och ikonerna börjar från vänster */
+}
+
+.logo-container {
+    position: relative;
+}
+
+.logo-container .fa-basket-shopping {
+    position: absolute;
+    top: 320px;
+    right: 250px;
+}
+
+.logo-container .fa-heart {
+    position: absolute;
+    top: 320px;
+    right: 300px;
+}
+
+header {
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* Lägger menyraden i kolumn*/ 
+    align-items: baseline; /* Ligger i linje med varandra */
+    justify-content: space-between;
+}
+
+.hero-container {
+    display: flex;
+    flex-direction: column; /* Gör så att elementen staplas vertikalt */
+}
+
+.text-container {
+    order: 2; /* Texten visas under bilden */
+}
+
+.hero {
+    order: 1; /* Bilden över texten */
+}
+
+.hero {
+    width: 100%;
+}
+
+h1 {
+    color: black;
+    text-align: center;
+    font-size: 20px; /* Mindre textstorlek för mobil */
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 17px; /* Mindre textstorlek för mobil */
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+nav ul li a {
+    display: block; /* Menyn hamnar på rad */ 
+    text-decoration: none;
+    padding: 10px; /* Mellanrum mellan menyraderna*/ 
+    color: black;
+    transition: color 0.3s ease; /* Övergång på färg */
+}
+
+nav ul li a:hover {
+    color: gray;
+    text-decoration: underline;
+}
+
+.kategorier {
+    display: none;
+}
+
+form {
+    padding-left: 10px;
+    display: flex;
+}
+
+input {
+    border-radius: 6px; /* Rundar kanterna på sökrutan*/
+    border: 2px solid gray;
+    font-size: 16px; 
+}
+
+button {
+    border-radius: 6px; /* Rundar kanterna på sökknappen*/ 
+    border: 2px solid gray;
+    font-size: 16px;
+}
+
+button:hover {
+    color: darkgray;
+}
+
+.logo-container {
+    position: relative; 
+}
+
+.logo-container .fa-heart,
+.logo-container .fa-basket-shopping {
+    position: absolute;
+    top: 320px;
+    margin-right: -110px;
+    color: black;
+}
+
+h2 {
+    text-align: center;
+    font-size: 18px; 
+    color: black;
+}
+
+img {
+    width: 100%;
+    height: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+.Products-title:hover {
+    color: darkgray;
+    text-decoration: underline;
+}
+
+.Products-title {
+    color: black;
+    text-align: center;
+}
+
+.Products {
+    display: block; /* Endast en kolumn på mindre skärmar, sträcker sig över tillgängligt utrymme */
+}
+
+.spot {
+    display: none;
+}
+
+.Products article {
+    position: relative;
+ }
+
+ .fa-solid {
+    position: absolute;
+    bottom: 50px;
+    right: 10px;
+    font-size: 25px;
+ }
+
+ .fa-regular {
+    position: absolute;
+    bottom: 50px;
+    right: 10px;
+    font-size: 25px; 
+ }
+
+ .badge {
+    position: absolute;
+    top: 20px;
+    left: 10px;
+ }
+
+ .badge {
+    padding: 10px 20px; /* Ger inre utrymme, där 10px är höjd och 20px är bredd */
+    background-color: gray; /* Färg på badge */
+    color: white; /* Textfärg */
+    font-size: 18px; /* Textstorlek */
+    font-weight: bold; /* Gör texten fet */
+    border-radius: 50px; /* Ger den en oval form */
+    text-align: center; /* Centrerar texten */
+}
+
+
+ .side-info {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    left: 40px;
+}
+
+.side-info p {
+    position: relative; /* Gör att ikonen positioneras i förhållande till p-elementet */
+    margin: 10px 0; /* Mellanrum mellan raderna + ingen margin till vänster */
+}
+
+.side-info .fa-solid, 
+.side-info .fa-regular {
+    position: absolute; /* Låt ikonerna placeras absolut */
+    left: -30px;
+    top: 0px;
+    transform: translateY(-50%); /* Justera så att ikonen centreras längs y-axeln för att inte skjutas upp*/
+    font-size: 20px; /* Justera storlek om det behövs */
+}
+
+ .footer-list {
+    display: none;
+ }
+
+ .footer {
+    text-align: center;
+ }
+
+ .accordion {
+    margin-left: 10px;
+    margin-top: 30px;
+    font-size: 17px;
+ }
+
+ .product-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-details img {
+    width: 500px;
+    height: auto;
+    align-self: center; /* Centrerar endast bilden i flexboxen */
+}
+
+.product-details p {
+    margin-left: 20px; /* Flyttar texten lite från vänster*/
+}
+
+.text form {
+    margin-bottom: 30px;
+    margin-top: 30px; 
+}
+
+.liknande-produkter {
+    display: none;
+}
+
+.liknande-p {
+    display: none;
+}
+
+/* Anpassningar för större skärmar (från 640px och uppåt) */
+@media (min-width: 640px) {
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav ul {
+        display: flex; /* Horisontell meny för större skärmar */
+        font-size: 17px;
+        justify-content: center; /* Justerar horisontellt*/
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    form {
+        display: flex;
+        align-items: center; /* Justerar vertikalt */
+        margin: auto;
+    }
+
+    nav ul li a {
+        padding: 10px 20px;
+    }
+
+    .Products {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Två kolumner från 640px och uppåt */
+        gap: 10px; /* Mellanrum mellan kolumnerna */
+    }
+
+    .accordion {
+        display: none;
+    }
+
+    .footer-list {
+        display: block; /*Gör att footern visas igen som vanligt*/
+    }
+
+    footer {
+        background-color: lightgray;
+        margin-bottom: 10px;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        justify-content: space-between; /* Lika mycket utrymme mellan kolumnerna*/
+        margin: 10px;
+     }
+
+     .footer-container ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+     }
+
+     .footer-container ul li{
+        padding: 5px;
+     }
+
+
+     .footer-container ul li a {
+        color: black;
+        font-size: 15px;
+     }
+
+     .footer-container ul li a:hover {
+        color: white;
+        text-decoration: underline;
+     } 
+
+     .footer-container h3 {
+        font-size: 16px;
+     }
+
+     .footer {
+        text-align: center;
+        padding: 10px;
+     }
+
+     .Products article {
+        position: relative;
+     }
+
+     .fa-solid { 
+        position: absolute;
+        bottom: 110px;
+        right: 10px;
+        font-size: 25px;
+     }
+
+     .fa-regular {
+        position: absolute;
+        bottom: 110px;
+        right: 10px;
+        font-size: 25px;
+     }
+
+     .side-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Två kolumner */
+        padding: 20px;
+        margin-top: 30px;
+        text-align: center;
+        position: relative;
+    }
+    
+    .side-info p {
+        position: relative; /* Gör att ikonen positioneras i förhållande till p-elementet */
+        margin: 10px 0; /* Mellanrum mellan raderna */
+    }
+    
+    .side-info .fa-solid, 
+    .side-info .fa-regular {
+        position: absolute; /* ikonerna placeras absolut */
+        left: -200px;
+        top: 0px;
+        transform: translateY(-50%); /* Justera så att ikonen centreras vertikalt */
+        font-size: 20px; /* Justera storlek om det behövs */
+    }
+
+    .logo {
+        width: 300px;
+        height: 200px;
+    }
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .logo-container {
+        position: relative;
+    }
+
+    .logo-container .fa-basket-shopping {
+        position: absolute;
+        top: 95px;
+        right: 115px;
+    }
+
+    .logo-container .fa-heart {
+        position: absolute;
+        top: 95px;
+        right: 150px;
+    }
+
+    .liknande-produkter {
+        display: block; /* Gör den synlig igen */
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+    }
+
+.liknande-p {
+    display: block; /* Gör den synlig igen */
+}
+
+.liknande-produkt1 h2, .liknande-produkt2 h2, .liknande-produkt3 h2 {
+    color: black;
+    font-size: 16px;
+    text-align: left; /* Flyttar texten till vänster */
+    margin-left: 5px;
+    margin-top: auto;
+}
+
+.liknande-produkt1 p, .liknande-produkt2 p, .liknande-produkt3 p {
+    color: black;
+    text-align: right;
+    margin-right: 5px;
+}
+
+.product-details {
+    display: grid;
+    grid-template-columns: 1fr auto; /* Skapa två kolumner: en för text och en för bild */
+    align-items: start; /* Justera innehållet till toppen */
+}
+
+.product-details img {
+    max-width: 100%; /* Gör bilden responsiv */
+    height: auto; /* Bevara bildens proportioner */
+}
+
+.product-details p {
+    margin-right: 100px;
+}
+
+.product-details h2 {
+    margin-right: 160px;
+}
+
+.product-details form {
+    margin-left: 10px;
+}
+
+}
+@media (min-width: 1024px) {
+    .hero-container {
+        flex-direction: row; /* När skärmen är större än 1024px visas elementen i rad */
+        margin-bottom: 20px;
+    }
+
+    .text-container {
+        order: 1; /* Texten visas till vänster om bilden */
+    }
+
+    .hero {
+        order: 2; /* Bilden visas till höger om texten */
+    }
+
+    h1, h2 {
+        margin-top: 50%;
+    }
+
+    .logo {
+        width: 400px;
+        height: 300px;
+    }
+    
+    .spot {
+        display: block; /* Visas igen */
+    }
+
+    .kategorier {
+        display: block; /* Visas igen */
+    }
+
+    .Products {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 10px; /* Mellanrum mellan kolumnerna */
+    }
+
+    .spot-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        margin-bottom: 10px;
+        gap: 10px;
+    }
+
+    .spot-container img {
+        width: 100%;
+        height: auto;
+    }
+
+    .spot {
+        position: relative;
+    }
+
+    .spot p {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%); /* Flyttar tillbaka p-elemntet 50% av sin egen höjd + bredd*/
+        font-weight: bold; 
+    }
+
+    .side-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr; /* Två kolumner */
+        padding: 20px;
+        margin-top: 30px;
+        text-align: center;
+        position: relative;
+    }
+    
+    .side-info p {
+        position: relative; /* Gör att ikonen positioneras i förhållande till p-elementet */
+        display: block; /* Block för att fylla hela radens bredd */
+        margin: 10px 0; /* Mellanrum mellan raderna */
+    }
+    
+    .side-info .fa-solid, 
+    .side-info .fa-regular {
+        position: absolute; /* Låt ikonerna placeras absolut */
+        left: -200px;
+        top: 0px;
+        transform: translateY(-50%); /* Justera så att ikonen centreras vertikalt på y-axeln */
+        font-size: 20px; /* Justera storlek om det behövs */
+    }
+
+    .product-details {
+        display: grid;
+        grid-template-columns: 1fr auto; /* Skapa två kolumner: en för text och en för bild, auto tar upp proportionerligt med utrymme*/
+        align-items: start; /* Justera innehållet till toppen */
+        position: relative;
+    }
+    
+    .product-details img {
+        max-width: 100%; /* Gör bilden responsiv */
+        height: auto; /* Bevara bildens proportioner */
+    }
+
+    .text {
+        margin-right: 400px;
+    }
+
+    h2 {
+        margin-top: 60px;
+        margin-bottom: 20px; 
+    }
+}
