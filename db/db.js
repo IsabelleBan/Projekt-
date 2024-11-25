@@ -1,8 +1,7 @@
-// db.js
 const Database = require('better-sqlite3');
 const db = new Database('./db/freakyfashion.db', { verbose: console.log });
 
-// Create tables if they don't exist
+// Skapa tabeller om de inte redan finns
 const createTable = () => {
   db.prepare(`
     CREATE TABLE IF NOT EXISTS products (
@@ -32,22 +31,22 @@ const createTable = () => {
   `).run();
 };
 
-// Run the create table function
+// Kör funktionen för att skapa tabeller
 createTable();
 
-// Get all products from 'products' table
+// Funktion för att hämta produkter från "products"-tabellen
 const getProducts = () => {
   const stmt = db.prepare("SELECT * FROM products");
   return stmt.all();
 };
 
-// Get all products from 'products_form_data' table
+// Funktion för att hämta produkter från "products_form_data"-tabellen
 const getFormProducts = () => {
   const stmt = db.prepare("SELECT * FROM products_form_data");
   return stmt.all();
 };
 
-// Generate a URL-friendly slug
+// Funktion för att generera en URL-vänlig slug
 const generateSlug = (name) => {
   return name
     .toLowerCase()
@@ -58,23 +57,23 @@ const generateSlug = (name) => {
     .replace(/[^\w\-]/g, '');
 };
 
-// Add a new product
+// Funktion för att lägga till en ny produkt
 const addProduct = (product) => {
   console.log('Received product data:', JSON.stringify(product, null, 2));
 
-  // Validate required fields
+  // Validera obligatoriska fält
   if (!product.name && !product.title) {
     throw new Error('Product name is required');
   }
 
-  // Use name or title, prioritize name
+  // Använd name eller title, prioritera name
   const productName = product.name || product.title;
   
-  // Generate slug if not provided
+  // Generera slug om det inte finns
   const slug = product.slug || generateSlug(productName);
 
   try {
-    // Insert data into 'products_form_data' table
+    // Lägg till i "products_form_data"-tabellen
     const stmt = db.prepare(`
       INSERT INTO products_form_data 
       (name, description, price, imageUrl, brand, sku, slug)
@@ -91,8 +90,9 @@ const addProduct = (product) => {
       slug
     );
 
-    // Insert into 'products' table if showOnHomepage is true
-    if (product.showOnHomepage) {
+    // Lägg till i "products"-tabellen om showOnHomepage är true
+    if (product.showOnHomepage === 1) {
+      console.log('Adding to products table:', productName);
       const stmtProducts = db.prepare(`
         INSERT INTO products 
         (title, description, price, imageUrl, brand, sku, slug, showOnHomepage)
@@ -118,13 +118,15 @@ const addProduct = (product) => {
   }
 };
 
-// Export functions
+// Exportera databasinstansen och funktioner
 module.exports = { 
-  getProducts, 
-  getFormProducts, 
-  addProduct,
-  generateSlug 
+  db,                // Exportera själva databasinstansen
+  getProducts,       // Exportera funktion för att hämta produkter
+  getFormProducts,   // Exportera funktion för att hämta formulärprodukter
+  addProduct,        // Exportera funktion för att lägga till en produkt
+  generateSlug       // Exportera funktion för att generera en slug
 };
+
 
 
 

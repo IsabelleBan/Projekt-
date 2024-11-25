@@ -38,8 +38,8 @@
         <img src="<%= product.img %>" alt="<%= product.title %>">
         <div class="text">
             <h2><%= product.title %></h2>
-            <p>Höga stövlar i läder-imitation.<br>Klackhöjd 3cm, lätt fodrade.<br>Dragkedja på innerkanten.</p>
-            <p>Pris: 699 kr</p>
+            <p>Pris: <%= product.price %> kr</p> <!-- Visa pris -->
+            <p><%= product.description %></p> <!-- Visa beskrivning -->
             <form>
                 <button type="submit">Lägg i varukorg</button>
             </form>
@@ -51,7 +51,7 @@
     <section class="liknande-produkter">
         <% similarProducts.forEach(similar => { %>
             <div class="liknande-produkt">
-                <a href="/product-details/<%= similar.link %>">
+                <a href="/product-details/<%= similar.slug %>">
                     <img src="<%= similar.img %>" alt="<%= similar.title %>">
                     <h2><%= similar.title %></h2>
                     <p><%= similar.price %></p>

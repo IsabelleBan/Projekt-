@@ -3,7 +3,7 @@ const express = require('express');
 const router = express.Router();
 const multer = require('multer');
 const path = require('path');
-const { addProduct, getProducts, generateSlug } = require('../db/db');
+const { db, addProduct, getProducts, getFormProducts, generateSlug } = require('../db/db');
 
 // Configure multer for file upload
 const storage = multer.diskStorage({
@@ -31,7 +31,7 @@ router.get('/', (req, res) => {
 // Admin route
 router.get('/admin', (req, res) => {
   try {
-    const products = getProducts();
+    const products = getFormProducts();
     res.render('admin', { products });
   } catch (err) {
     console.error('Database error:', err);
@@ -80,28 +80,56 @@ router.post('/api/products', upload.single('image'), (req, res) => {
   }
 });
 
-// Product details route
+// Add this route to your existing routes
+router.get('/api/products', (req, res) => {
+  try {
+    const products = getProducts();
+    res.json(products);
+  } catch (err) {
+    console.error('Database error:', err);
+    res.status(500).json({ error: 'Failed to retrieve products' });
+  }
+});
+
+// Add this route for form products
+router.get('/api/form-products', (req, res) => {
+  try {
+    const products = getFormProducts();
+    res.json(products);
+  } catch (err) {
+    console.error('Database error:', err);
+    res.status(500).json({ error: 'Failed to retrieve form products' });
+  }
+});
+
 router.get('/product-details/:slug', (req, res) => {
   const slug = req.params.slug;
 
   try {
-    // Find product with matching slug
-    const product = getProducts().find(p => p.slug === slug);
+    // Hämta produkten med matchande slug
+    const product = db.prepare('SELECT * FROM products WHERE slug = ?').get(slug);
 
-    if (product) {
-      const similarProducts = getProducts()
-        .filter(p => p.showOnHomepage === 0 && p.id !== product.id)
-        .slice(0, 3);
-
-      res.render('product-details', { product, similarProducts });
-    } else {
+    if (!product) {
       res.status(404).send('Product not found');
+      return;
     }
+
+    // Hämta tre liknande produkter (exkludera nuvarande produkt)
+    const similarProducts = db.prepare(`
+      SELECT * 
+      FROM products 
+      WHERE showOnHomepage = 0 AND id != ? 
+      LIMIT 3
+    `).all(product.id);
+
+    // Rendera produktsidan med produkten och liknande produkter
+    res.render('product-details', { product, similarProducts });
   } catch (err) {
-    console.error('Error fetching product details:', err);
-    res.status(500).send('Database error');
+    console.error('Unexpected error:', err);
+    res.status(500).send('Server error');
   }
 });
+
 
 module.exports = router;
 
