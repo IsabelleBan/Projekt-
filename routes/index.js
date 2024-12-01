@@ -29,10 +29,10 @@ router.get('/', (req, res) => {
 });
 
 // Admin route
-router.get('/admin', (req, res) => {
+router.get('/admin/products', (req, res) => {
   try {
     const products = getFormProducts();
-    res.render('admin', { products });
+    res.render('admin-products', { products });
   } catch (err) {
     console.error('Database error:', err);
     res.status(500).send('Database error');
@@ -40,8 +40,8 @@ router.get('/admin', (req, res) => {
 });
 
 // New product form route
-router.get('/new', (req, res) => {
-  res.render('new'); // Render the new product form (new.ejs)
+router.get('/admin/products/new', (req, res) => {
+  res.render('admin-products-new'); // Render the new product form (new.ejs)
 });
 
 // API route for adding a new product
@@ -80,14 +80,14 @@ router.post('/api/products', upload.single('image'), (req, res) => {
   }
 });
 
-// Add this route to your existing routes
-router.get('/api/products', (req, res) => {
+// API route for homepage products (limit to 8)
+router.get('/api/homepage-products', (req, res) => {
   try {
-    const products = getProducts();
+    const products = db.prepare('SELECT * FROM products WHERE showOnHomepage = 1 LIMIT 8').all();
     res.json(products);
   } catch (err) {
     console.error('Database error:', err);
-    res.status(500).json({ error: 'Failed to retrieve products' });
+    res.status(500).json({ error: 'Failed to retrieve homepage products' });
   }
 });
 
