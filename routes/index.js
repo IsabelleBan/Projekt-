@@ -5,28 +5,36 @@ const multer = require('multer');
 const path = require('path');
 const { db, addProduct, getProducts, getFormProducts, generateSlug } = require('../db/db');
 
-// Configure multer for file upload
+// Multer configuration for file uploads
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, 'public/uploads/') // Ensure this directory exists
+    // Destination for uploaded files
+    cb(null, path.join(__dirname, '../public/uploads'));
   },
   filename: function (req, file, cb) {
-    cb(null, Date.now() + path.extname(file.originalname)) // Unique filename
+    // Unique filename with timestamp
+    cb(null, Date.now() + path.extname(file.originalname));
   }
 });
-
-const upload = multer({ storage: storage });
+const upload = multer({ storage }); // Multer instance
 
 // Homepage route
 router.get('/', (req, res) => {
   try {
-    const homepageProducts = getProducts().filter(p => p.showOnHomepage === 1);
+    // Hämta produkter från både "products" och "products_form_data"-tabellerna
+    const homepageProducts = [
+      ...getProducts().filter(p => p.showOnHomepage === 1),      // Hämta från "products"-tabellen
+        // Hämta från "products_form_data"-tabellen
+    ];
+
+    // Rendera startsidan och skicka med alla produkter som ska visas på startsidan
     res.render('index', { products: homepageProducts });
   } catch (err) {
     console.error('Database error:', err);
     res.status(500).send('Database error');
   }
 });
+
 
 // Admin route
 router.get('/admin/products', (req, res) => {
@@ -47,12 +55,15 @@ router.get('/admin/products/new', (req, res) => {
 // API route for adding a new product
 router.post('/api/products', upload.single('image'), (req, res) => {
   try {
-    const { name, description, brand, sku, price, showOnHomepage } = req.body;
+    const { name, description, brand, sku, price } = req.body;
     
-    // Check if an image was uploaded
+    // Här sätts showOnHomepage alltid till 1 för att visa produkten på startsidan
+    const showHomepage = 1;  // Alla produkter ska visas på startsidan
+
+    // Kontrollera om en bild har laddats upp
     const imagePath = req.file ? `/uploads/${req.file.filename}` : null;
 
-    // Prepare product data
+    // Förbered produktdata
     const productData = {
       name,
       description,
@@ -60,30 +71,31 @@ router.post('/api/products', upload.single('image'), (req, res) => {
       sku,
       price: parseFloat(price),
       image: imagePath,
-      showOnHomepage: showOnHomepage ? 1 : 0, // Ensure it's a number
-      slug: generateSlug(name) // Generate slug from name
+      showOnHomepage: showHomepage,  // Alltid visa produkten på startsidan
+      slug: generateSlug(name) // Generera slug från produktens namn
     };
 
-    // Add product to database
+    // Lägg till produkten i databasen
     const result = addProduct(productData);
 
     res.status(201).json({ 
-      message: 'Product created successfully', 
+      message: 'Produkt skapad och visas på startsidan!',
       productId: result.lastInsertRowid 
     });
   } catch (error) {
-    console.error('Error creating product:', error);
+    console.error('Fel vid skapandet av produkt:', error);
     res.status(500).json({ 
-      error: 'Failed to create product',
+      error: 'Det gick inte att skapa produkten',
       details: error.message 
     });
   }
 });
 
+
 // API route for homepage products (limit to 8)
 router.get('/api/homepage-products', (req, res) => {
   try {
-    const products = db.prepare('SELECT * FROM products WHERE showOnHomepage = 1 LIMIT 8').all();
+    const products = db.prepare('SELECT * FROM products WHERE showOnHomepage = 1').all();
     res.json(products);
   } catch (err) {
     console.error('Database error:', err);

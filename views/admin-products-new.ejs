@@ -16,6 +16,7 @@
             <div>Produkter</div>
         </aside>
 
+        <!-- Anger att formuläret ska skickas med HTTP-metoden POST. Specificerar den URL som formuläret ska skicka datan till. När formuläret skickas kommer en HTTP-begäran att göras till /api/products.-->
         <form id="productForm" method="POST" action="/api/products" enctype="multipart/form-data">
             <label for="name">Namn:</label>
             <input type="text" id="name" name="name" required><br>
@@ -42,33 +43,42 @@
     <script>
         document.getElementById('productForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-
+    
             const formData = new FormData();
-            formData.append('name', document.getElementById('name').value);
-            formData.append('description', document.getElementById('description').value);
-            formData.append('image', document.getElementById('image').files[0]);
-            formData.append('brand', document.getElementById('brand').value);
-            formData.append('sku', document.getElementById('sku').value);
-            formData.append('price', document.getElementById('price').value);
-
+    
+            formData.append('name', document.getElementById('name').value); // Produktens namn
+            formData.append('description', document.getElementById('description').value); // Produktbeskrivning
+            formData.append('image', document.getElementById('image').files[0]); // Bildfil (första filen vald av användaren)
+            formData.append('brand', document.getElementById('brand').value); // Märke
+            formData.append('sku', document.getElementById('sku').value); // SKU (produktens artikelnummer)
+            formData.append('price', document.getElementById('price').value); // Pris
+    
+            
             try {
+                
                 const response = await fetch('/api/products', {
-                    method: 'POST',
-                    body: formData
+                    method: 'POST',       // HTTP-metoden POST används för att skapa nya resurser
+                    body: formData        // Innehåller själva datan som skickas till servern. Alltså formulärets fält
                 });
-
+    
+                
                 if (response.ok) {
+                     
                     const result = await response.json();
+                    
                     alert('Produkten har skapats framgångsrikt!');
+                    
                     window.location.href = '/admin/products';
                 } else {
                     alert('Fel vid skapandet av produkten');
                 }
             } catch (error) {
+                
                 console.error('Fel:', error);
-                alert('Ett oväntat fel inträffade');
+                alert('Ett oväntat fel inträffade'); 
             }
         });
     </script>
+    
 </body>
 </html>

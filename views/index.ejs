@@ -67,7 +67,7 @@
         <% products.forEach(product => { %>
         <article>
             <a href="/product-details/<%= product.slug %>">
-                <img src="<%= product.img %>" alt="<%= product.title %>">
+                <img src="<%= product.imageUrl || product.img ? product.img : '/images/default.jpg' %>" alt="<%= product.title %>">
                 <h2 class="Products-title"><%= product.title %></h2>
             </a>
             <% if (product.badge) { %>
