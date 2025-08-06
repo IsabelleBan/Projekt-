@@ -9,30 +9,34 @@
 </head>
 <body>
     <main>
-    <header>
-        <div class="logo-container">
-            <a href="/">
-                <img src="/images/Din stycketext (1).png" alt="logotyp" class="logo">
-            </a>
-            <form>
-                <button type="submit">Sök</button>
-                <input type="text">
-            </form>
-
-                <i class="fa-solid fa-basket-shopping"></i>
-                <i class="fa-solid fa-heart"></i>
-            </div>        
-       
-        <nav>
-            <ul>
-                <li><a href="#">Nyheter</a></li>
-                <li class="kategorier"><a href="#">Kategorier</a></li> <!-- Lägger till en klass för "Kategorier" -->
-                <li><a href="#">Topplistan</a></li>
-                <li><a href="#">Rea</a></li>
-                <li><a href="#">Kampanjer</a></li>
-            </ul>
-        </nav>       
-    </header>
+        <header>
+            <div class="header-row">
+              <div class="logo-container">
+                <a href="index.html" class="logo-text">FREAKY<br>FASHION</a>
+              </div>
+          
+              <div class="search-icons-wrapper">
+                <form>
+                  <input type="text" placeholder="Sök...">
+                  <button type="submit">Sök</button>
+                </form>
+                <div class="icons">
+                  <i class="fa-solid fa-basket-shopping"></i>
+                  <i class="fa-solid fa-heart"></i>
+                </div>
+              </div>
+            </div>
+          
+            <nav>
+              <ul>
+                <li><a href="#">NYHETER</a></li>
+                <li class="kategorier"><a href="#">KATEGORIER</a></li>
+                <li><a href="#">TOPPLISTAN</a></li>
+                <li><a href="#">REA</a></li>
+                <li><a href="#">KAMPANJER</a></li>
+              </ul>
+            </nav>
+          </header>
     
     <section class="product-details">
         <img src="<%= product.img %>" alt="<%= product.title %>">
@@ -47,7 +51,7 @@
     </section>
     
     <!-- Dynamiskt listade liknande produkter -->
-    <h2>Liknande produkter</h2>
+    <h2 class="liknande-rubrik">LIKNANDE PRODUKTER</h2>
     <section class="liknande-produkter">
         <% similarProducts.forEach(similar => { %>
             <div class="liknande-produkt">

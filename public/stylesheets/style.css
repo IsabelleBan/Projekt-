@@ -1,146 +1,21 @@
-/* Standardstilar för mobila enheter (upp till 640px) */
-body {
-    font-family:"Segoe UI", Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-    background-color: whitesmoke;
-}
-
-.logo {
-    width: 100%;
-    height: 300px;
-    display: flex;
-    margin-bottom: 20px;
-}
-
-.logo-container {
-    width: 100%;
-    flex-direction: column; 
-}
-
-.logo-container {
-    flex-direction: row; /* Behåller horisontell layout, logotyp till vänster följt av sök. */
-}
-
-form { 
-    flex-grow: 1; /* Stannar till vänster om logotyp. */
-    justify-content: flex-start; /* Sökrutan och ikonerna börjar från vänster */
-}
-
-.logo-container {
-    position: relative;
-}
-
-.logo-container .fa-basket-shopping {
-    position: absolute;
-    top: 320px;
-    right: 250px;
-}
-
-.logo-container .fa-heart {
-    position: absolute;
-    top: 320px;
-    right: 300px;
-}
-
+/* === Basinställningar === */
 header {
-    width: 100%;
     display: flex;
-    flex-direction: column; /* Lägger menyraden i kolumn*/ 
-    align-items: baseline; /* Ligger i linje med varandra */
-    justify-content: space-between;
-}
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+  }
 
-.hero-container {
-    display: flex;
-    flex-direction: column; /* Gör så att elementen staplas vertikalt */
-}
-
-.text-container {
-    order: 2; /* Texten visas under bilden */
-}
-
-.hero {
-    order: 1; /* Bilden över texten */
-}
-
-.hero {
-    width: 100%;
-}
-
-h1 {
-    color: black;
-    text-align: center;
-    font-size: 20px; /* Mindre textstorlek för mobil */
-}
-
-nav ul {
-    list-style-type: none;
-    padding: 0;
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
     margin: 0;
-    width: 100%;
-    margin-bottom: 10px;
-    font-size: 17px; /* Mindre textstorlek för mobil */
-    font-family:"Segoe UI", Arial, sans-serif;
-    font-weight: 600;
+    padding: 0;
+    background-color: whitesmoke;
+    min-height: 100%;
 }
 
-nav ul li a {
-    display: block; /* Menyn hamnar på rad */ 
+a {
     text-decoration: none;
-    padding: 10px; /* Mellanrum mellan menyraderna*/ 
-    color: black;
-    transition: color 0.3s ease; /* Övergång på färg */
-}
-
-nav ul li a:hover {
-    color: gray;
-    text-decoration: underline;
-}
-
-.kategorier {
-    display: none;
-}
-
-form {
-    padding-left: 10px;
-    display: flex;
-}
-
-input {
-    border-radius: 8px; /* Rundar kanterna på sökrutan*/
-    border: 2px solid rgb(180, 172, 172);
-    font-size: 16px; 
-}
-
-button {
-    border-radius: 8px; /* Rundar kanterna på sökknappen*/ 
-    border: 2px solid rgb(180, 172, 172);
-    font-size: 17px;
-    margin-right: 3px;
-}
-
-button:hover {
-    color: darkgray;
-}
-
-.logo-container {
-    position: relative; 
-}
-
-.logo-container .fa-heart,
-.logo-container .fa-basket-shopping {
-    position: absolute;
-    top: 320px;
-    margin-right: -110px;
-    color: black;
-}
-
-h2 {
-    text-align: center;
-    font-size: 18px; 
-    color: black;
 }
 
 img {
@@ -148,354 +23,692 @@ img {
     height: auto;
 }
 
-a {
+h1, h2 {
+    color: black;
+    text-align: center;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 20px;
+}
+
+h2 {
+    font-size: 18px;
+}
+
+/* === Header / Logotyp / Sök / Ikoner === */
+header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 10px;
+}
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.logo-text {
+    padding-top: 10px;
+    margin-bottom: 10px;
+    font-family: 'Arial', sans-serif;
+    font-size: 2rem;
+    font-weight: bold;
+    color: black;
     text-decoration: none;
+}
+
+/* Wrapper för sök + ikoner */
+.search-icons-wrapper {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;       /* sökrutan + ikoner tar upp resterande plats */
+    gap: 10px;
+  }
+
+  .search-icons-wrapper form {
+    flex-grow: 0;       /* sökrutan fyller all plats den kan */
+    min-width: 1;       /* gör så att form kan krympa inom flexbox */
+    flex-basis: 380px;  /* eller valfri maxbredd som passar */
+  }
+
+.search-icons-wrapper input {
+    padding: 10px 10px;
+    border-radius: 8px 0 0 8px;
+    border: 1px solid rgb(180, 172, 172);
+    width: 220px;
+    outline: none;
+  }
+
+  .search-icons-wrapper button {
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    border: 1px solid rgb(180, 172, 172);
+    cursor: pointer;
+    background: white;
+    outline: none;
+  }
+
+  .search-icons-wrapper button:hover {
+      background: #f0f0f0; /* Light gray background on hover */
+      border-color: #999;
+    }
+
+/* Ikoner i header */
+.search-icons-wrapper .icons {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+    margin-right: 17px;
+  }
+
+.search-icons-wrapper .icons i {
+    color: black;
+    font-size: 24px;
+}
+
+/* === Navigering === */
+nav {
+    margin-top: 20px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    width: 100%;
+    font-size: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  nav ul li a {
+    position: relative;
+    color: black;
+    text-decoration: none;
+    padding: 10px 5px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+  }
+  
+  nav ul li a::before {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: black;
+    transition: width 0.3s ease;
+  }
+  
+  nav ul li a:hover {
+    color: gray;
+  }
+  
+  nav ul li a:hover::before {
+    width: 100%;
+  }
+  
+  
+/* === Hero och text === */
+.hero-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero {
+    order: 1;
+    width: 100%;
+}
+
+.text-container {
+    order: 2;
+}
+
+/* === Produkter === */
+.Products-title {
+    color: black;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 16px;
 }
 
 .Products-title:hover {
     color: darkgray;
     text-decoration: underline;
-}
-
-.Products-title {
-    color: black;
-    text-align: center;
+    transition: color 0.3s ease;
 }
 
 .Products {
-    display: block; /* Endast en kolumn på mindre skärmar, sträcker sig över tillgängligt utrymme */
-}
-
-.spot {
-    display: none;
+    display: block;
 }
 
 .Products article {
     position: relative;
- }
+}
 
- .fa-solid {
+/* Endast ikoner i produktkorten placeras absolut */
+.Products article .fa-solid,
+.Products article .fa-regular {
     position: absolute;
     bottom: 50px;
     right: 10px;
     font-size: 25px;
- }
+}
 
- .fa-regular {
-    position: absolute;
-    bottom: 50px;
-    right: 10px;
-    font-size: 25px; 
- }
-
- .badge {
+.badge {
     position: absolute;
     top: 20px;
     left: 10px;
- }
-
- .badge {
-    padding: 10px 20px; /* Ger inre utrymme, där 10px är höjd och 20px är bredd */
-    background-color: gray; /* Färg på badge */
-    color: white; /* Textfärg */
-    font-size: 18px; /* Textstorlek */
-    font-weight: bold; /* Gör texten fet */
-    border-radius: 50px; /* Ger den en oval form */
-    text-align: center; /* Centrerar texten */
+    padding: 10px 20px;
+    background-color: gray;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    text-align: center;
 }
 
-
- .side-info {
+/* === Side info sektion === */
+.side-info {
     display: flex;
     flex-direction: column;
     position: relative;
-    left: 40px;
+    left: 10px;
 }
 
 .side-info p {
-    position: relative; /* Gör att ikonen positioneras i förhållande till p-elementet */
-    margin: 10px 0; /* Mellanrum mellan raderna + ingen margin till vänster */
+    position: relative;
+    padding-left: 30px; /* Ger plats för ikonen */
+    margin: 10px 0;
+    font-size: 15px;
 }
 
 .side-info .fa-solid, 
 .side-info .fa-regular {
-    position: absolute; /* Låt ikonerna placeras absolut */
-    left: -30px;
-    top: 0px;
-    transform: translateY(-50%); /* Justera så att ikonen centreras längs y-axeln för att inte skjutas upp*/
-    font-size: 20px; /* Justera storlek om det behövs */
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: black; /* Färg kan justeras efter behov */
 }
 
- .footer-list {
-    display: none;
- }
 
- .footer {
+/* === Footer & övrigt === */
+.footer {
     text-align: center;
- }
+}
 
- .accordion {
-    margin-left: 10px;
-    margin-top: 30px;
+.footer-list {
+    display: none;
+}
+
+.accordion {
+    margin: 30px 10px;
     font-size: 17px;
- }
+    background: none;
+    box-shadow: none;
+    border: none;
+}
 
- .product-details {
+/* Varje details-block utan kant */
+.accordion details {
+    border: none;
+    margin-bottom: 8px;
+}
+
+/* Sammanfattningen (rubrikraden) */
+.accordion summary {
+    padding: 10px 0;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 16px;
+    position: relative;
+    color: #111;
+    border-bottom: 1px solid #ddd;
+    list-style: none;
+}
+
+/* Pilikon (höger när stängd, neråt när öppen) */
+.accordion summary::after {
+    content: "›";
+    font-size: 18px;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    transition: transform 0.3s ease;
+}
+
+/* När öppen, rotera pilen nedåt */
+.accordion details[open] summary::after {
+    transform: translateY(-50%) rotate(90deg);
+}
+
+/* Hover-effekt endast som färgändring */
+.accordion summary:hover {
+    color: #666;
+}
+
+/* Lista inuti varje accordion */
+.accordion ul {
+    list-style: none;
+    padding: 10px 0 5px 0;
+    margin: 0;
+}
+
+.accordion ul li {
+    margin: 8px 0;
+}
+
+.accordion ul li a {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    transition: color 0.2s ease;
+}
+
+.accordion ul li a:hover {
+    color: #888;
+    text-decoration: underline;
+}
+
+/* === Produktsida / Detaljvy === */
+.product-details {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-}
-
-.product-details img {
-    width: 500px;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  /* Bild i produktdetaljer */
+  .product-details img {
+    width: 100%;
+    max-width: 600px;
     height: auto;
-    align-self: center; /* Centrerar endast bilden i flexboxen */
-}
-
-.product-details p {
-    margin-left: 20px; /* Flyttar texten lite från vänster*/
-}
+    display: block;
+    order: 1;
+  }
+  
+  /* Textcontainer i produktdetaljer */
+  .product-details .text {
+    width: 100%;
+    order: 2;
+  }
+  
+  /* Rubrik */
+  .product-details h2 {
+    font-size: 1.2rem;
+    margin: 0 0 15px 0;
+    color: #333;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  
+  
+  /* Pris */
+  .product-details p:first-of-type {
+    font-size: 1rem;
+    color: #222;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  
+  /* Beskrivning */
+  .product-details p:nth-of-type(2) {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  
+  /* Lägg till i varukorg-knapp */
+  .product-details form button {
+    padding: 15px 25px;
+    font-size: 1rem;
+    border: 1px solid rgb(180, 172, 172);
+    background-color: white;
+    color: black;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+    max-width: 100%;
+    text-transform: uppercase;
+  }
+  
+  .product-details form button:hover {
+    background: #f0f0f0;
+  }
+  
+  /* Liknande produkter - container */
+  .liknande-produkter {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  /* Enskild liknande produkt */
+  .liknande-produkt a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid #ddd;
+    padding: 10px;
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .liknande-produkt a:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  .liknande-produkt img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+  
+  .liknande-produkt h2 {
+    font-size: 14px;
+    margin: 0 0 6px 0;
+    text-transform: uppercase;
+  }
+  
+  .liknande-produkt p {
+    font-size: 1rem;
+    color: #555;
+    margin: 0;
+  }
 
 .text form {
-    margin-bottom: 30px;
-    margin-top: 30px; 
+    margin: 30px 0;
 }
 
-.liknande-produkter {
+/* === Dolda sektioner (mobil först) === */
+.spot,
+.liknande-produkter,
+.liknande-rubrik,
+.liknande-p {
     display: none;
 }
 
-.liknande-p {
+.kategorier {
     display: none;
 }
 
 /* Anpassningar för större skärmar (från 640px och uppåt) */
 @media (min-width: 640px) {
+    /* === HEADER LAYOUT FÖR DESKTOP === */
     header {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: 0 0px;
+    }
+
+    .logo-container {
+      margin-right: 30px;
+    }
+
+    .logo-text {
+      font-size: 32px;
+      font-weight: bold;
+      text-decoration: none;
+      color: black;
+    }
+
+/* Wrapper för sök + ikoner */
+.search-icons-wrapper {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;       /* sökrutan + ikoner tar upp resterande plats */
+    gap: 10px;
+  }
+
+  .search-icons-wrapper form {
+    flex-grow: 0;       /* sökrutan fyller all plats den kan */
+    min-width: 1;       /* gör så att form kan krympa inom flexbox */
+    flex-basis: 380px;  /* eller valfri maxbredd som passar */
+  }
+
+.search-icons-wrapper input {
+    padding: 10px 10px;
+    border-radius: 8px 0 0 8px;
+    border: 1px solid rgb(180, 172, 172);
+    width: 220px;
+    outline: none;
+  }
+
+  .search-icons-wrapper button {
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    border: 1px solid rgb(180, 172, 172);
+    cursor: pointer;
+    background: white;
+    outline: none;
+  }
+
+  .search-icons-wrapper button:hover {
+      background: #f0f0f0; /* Light gray background on hover */
+      border-color: #999;
+    }
+
+    /* === NAVIGATION === */
+    nav {
+      flex: 2;
+      width: 100%;
     }
 
     nav ul {
-        display: flex; /* Horisontell meny för större skärmar */
-        font-size: 17px;
-        justify-content: center; /* Justerar horisontellt*/
-        width: 100%;
-        margin-top: 10px;
+      display: flex !important;
+      flex-direction: row !important;
+      font-size: 17px;
+      justify-content: flex-start;
+      width: 100%;
+      margin: 10px 0 0 0;
+      list-style: none;
+      padding: 0;
     }
 
-    form {
-        display: flex;
-        align-items: center; /* Justerar vertikalt */
-        margin: auto;
+    nav ul li {
+      display: flex !important;
+      flex-direction: row !important;
     }
 
     nav ul li a {
-        padding: 10px 20px;
+      padding: 10px 20px;
+      text-decoration: none;
+      color: black;
+      display: block;
+      white-space: nowrap;
     }
 
-    input {
-        border-radius: 8px; /* Rundar kanterna på sökrutan*/
-        border: 2px solid rgb(180, 172, 172);
-        font-size: 18px;
-        max-width: 190px;
+    /* === PRODUKTGRID === */
+    .Products {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .Products article {
+      position: relative;
     }
     
-    button {
-        border-radius: 8px; /* Rundar kanterna på sökknappen*/ 
-        border: 2px solid rgb(180, 172, 172);
-        font-size: 18px;
-        margin-right: 3px;
+    .Products article .fa-solid,
+    .Products article .fa-regular {
+        position: absolute;
+        bottom: 65px;
+        right: 10px;
+        font-size: 25px;
     }
 
-    .Products {
-        display: grid;
-        grid-template-columns: 1fr 1fr; /* Två kolumner från 640px och uppåt */
-        gap: 10px; /* Mellanrum mellan kolumnerna */
-    }
-
+    /* === FOOTER === */
     .accordion {
-        display: none;
+      display: none;
     }
 
     .footer-list {
-        display: block; /*Gör att footern visas igen som vanligt*/
+      display: block;
     }
 
     footer {
-        background-color: lightgray;
-        margin-bottom: 10px;
+      background-color: lightgray;
+      margin-bottom: 10px;
     }
 
     .footer-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        justify-content: space-between; /* Lika mycket utrymme mellan kolumnerna*/
-        margin: 10px;
-     }
-
-     .footer-container ul {
-        list-style-type: none;
-        margin: 0;
-        padding: 0;
-     }
-
-     .footer-container ul li{
-        padding: 5px;
-     }
-
-
-     .footer-container ul li a {
-        color: black;
-        font-size: 15px;
-     }
-
-     .footer-container ul li a:hover {
-        color: white;
-        text-decoration: underline;
-     } 
-
-     .footer-container h3 {
-        font-size: 16px;
-     }
-
-     .footer {
-        text-align: center;
-        padding: 10px;
-     }
-
-     .Products article {
-        position: relative;
-     }
-
-     .fa-solid { 
-        position: absolute;
-        bottom: 110px;
-        right: 10px;
-        font-size: 25px;
-     }
-
-     .fa-regular {
-        position: absolute;
-        bottom: 110px;
-        right: 10px;
-        font-size: 25px;
-     }
-
-     .side-info {
-        display: grid;
-        grid-template-columns: 1fr 1fr; /* Två kolumner */
-        padding: 20px;
-        margin-top: 30px;
-        text-align: center;
-        position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      justify-content: space-between;
+      margin: 10px;
     }
-    
+
+    .footer-container ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-container ul li {
+      padding: 5px;
+    }
+
+    .footer-container ul li a {
+      color: black;
+      font-size: 15px;
+    }
+
+    .footer-container ul li a:hover {
+      color: white;
+      text-decoration: underline;
+      transition: color 0.3s ease;
+    }
+
+    .footer-container h3 {
+      font-size: 16px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* === SIDOINFORMATION === */
+    .side-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 20px;
+      margin-top: 30px;
+      text-align: center;
+      position: relative;
+    }
+
     .side-info p {
-        position: relative; /* Gör att ikonen positioneras i förhållande till p-elementet */
-        margin: 10px 0; /* Mellanrum mellan raderna */
+      position: relative;
+      margin: 10px 0;
     }
-    
+
     .side-info .fa-solid, 
     .side-info .fa-regular {
-        position: absolute; /* ikonerna placeras absolut */
-        left: -200px;
-        top: 0px;
-        transform: translateY(-50%); /* Justera så att ikonen centreras vertikalt */
-        font-size: 20px; /* Justera storlek om det behövs */
+      position: absolute;
+      left: 20%; /* Center horizontally within each grid item */
+      top: 0px; /* Position above the text */
+      transform: translateX(-50%); /* Center the icon perfectly */
+      font-size: 20px;
     }
 
-    .logo {
-        width: 300px;
-        height: 200px;
+    /* === PRODUKTDETALJER === */
+    .product-details {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
     }
 
-    .logo-container {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
+    .product-details img {
+      max-width: 100%;
+      height: auto;
     }
 
-    .logo-container {
-        position: relative;
+    .product-details p {
+      margin-right: 100px;
     }
 
-    .logo-container .fa-basket-shopping {
-        position: absolute;
-        top: 95px;
-        right: 115px;
+    .product-details h2 {
+      margin-right: 160px;
+      margin-top: 50px;
     }
 
-    .logo-container .fa-heart {
-        position: absolute;
-        top: 95px;
-        right: 150px;
+    .product-details form button {
+        margin-top: 42px;
     }
 
+    /* === LIKNANDE PRODUKTER === */
     .liknande-produkter {
-        display: block; /* Gör den synlig igen */
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
     }
 
-.liknande-p {
-    display: block; /* Gör den synlig igen */
+    .liknande-p {
+      display: block;
+    }
+
+    .liknande-rubrik{
+        display: block;
+    }
+
+    .kategorier {
+        display: block;
+    }
 }
 
-.liknande-produkt1 h2, .liknande-produkt2 h2, .liknande-produkt3 h2 {
-    color: black;
-    font-size: 16px;
-    text-align: left; /* Flyttar texten till vänster */
-    margin-left: 5px;
-    margin-top: auto;
-}
-
-.liknande-produkt1 p, .liknande-produkt2 p, .liknande-produkt3 p {
-    color: black;
-    text-align: right;
-    margin-right: 5px;
-}
-
-.product-details {
-    display: grid;
-    grid-template-columns: 1fr auto; /* Skapa två kolumner: en för text och en för bild */
-    align-items: start; /* Justera innehållet till toppen */
-}
-
-.product-details img {
-    max-width: 100%; /* Gör bilden responsiv */
-    height: auto; /* Bevara bildens proportioner */
-}
-
-.product-details p {
-    margin-right: 100px;
-}
-
-.product-details h2 {
-    margin-right: 160px;
-}
-
-.product-details form {
-    margin-left: 10px;
-}
-
-}
 @media (min-width: 1024px) {
 
-    input {
-        border-radius: 8px; /* Rundar kanterna på sökrutan*/
-        border: 2px solid rgb(180, 172, 172);
-        font-size: 20px;
-        max-width: 220px;
+    .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .search-icons-wrapper {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+      }
+      
+    
+    .search-icons-wrapper form {
+        display: flex;
+        gap: 5px;
     }
     
-    button {
-        border-radius: 8px; /* Rundar kanterna på sökknappen*/ 
-        border: 2px solid rgb(180, 172, 172);
-        font-size: 20px;
-        margin-right: 3px;
+    .search-icons-wrapper input {
+        width: 250px;
     }
 
     .hero-container {
@@ -505,19 +718,25 @@ a {
 
     .text-container {
         order: 1; /* Texten visas till vänster om bilden */
+        margin-left: 25px;
     }
 
     .hero {
         order: 2; /* Bilden visas till höger om texten */
+        width: 64%;
+        margin-left: auto;
     }
 
     h1, h2 {
         margin-top: 50%;
     }
 
-    .logo {
-        width: 400px;
-        height: 300px;
+    .logo-text {
+        font-family: 'Arial', sans-serif; 
+        font-size: 2rem;                 
+        color: black;
+        text-decoration: none;
+        font-weight: bold;              
     }
     
     .spot {
@@ -533,6 +752,15 @@ a {
         grid-template-columns: 1fr 1fr 1fr 1fr;
         gap: 10px; /* Mellanrum mellan kolumnerna */
     }
+
+    .Products article .fa-solid,
+    .Products article .fa-regular {
+        position: absolute;
+        bottom: 120px;
+        right: 10px;
+        font-size: 25px;
+    }
+
 
     .spot-container {
         display: grid;
@@ -555,7 +783,8 @@ a {
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%); /* Flyttar tillbaka p-elemntet 50% av sin egen höjd + bredd*/
-        font-weight: bold; 
+        font-weight: 600; 
+        font-size: 16px;
     }
 
     .side-info {
@@ -575,16 +804,16 @@ a {
     
     .side-info .fa-solid, 
     .side-info .fa-regular {
-        position: absolute; /* Låt ikonerna placeras absolut */
-        left: -200px;
-        top: 0px;
-        transform: translateY(-50%); /* Justera så att ikonen centreras vertikalt på y-axeln */
-        font-size: 20px; /* Justera storlek om det behövs */
+      position: absolute;
+      left: 20%; /* Center horizontally within each grid item */
+      top: 0px; /* Position above the text */
+      transform: translateX(-50%); /* Center the icon perfectly */
+      font-size: 20px;
     }
 
     .product-details {
         display: grid;
-        grid-template-columns: 1fr auto; /* Skapa två kolumner: en för text och en för bild, auto tar upp proportionerligt med utrymme*/
+        grid-template-columns: 55% 45%; /* Skapa två kolumner: en för text och en för bild, auto tar upp proportionerligt med utrymme*/
         align-items: start; /* Justera innehållet till toppen */
         position: relative;
     }
@@ -592,6 +821,10 @@ a {
     .product-details img {
         max-width: 100%; /* Gör bilden responsiv */
         height: auto; /* Bevara bildens proportioner */
+    }
+
+    .product-details form button {
+        max-width: 350px;
     }
 
     .text {
