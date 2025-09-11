@@ -8,7 +8,7 @@ body {
     display: flex;
     flex-direction: column;
     height:100%;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
 header {
@@ -16,7 +16,6 @@ header {
     padding: 20px;
     text-align: left;
     color: white;
-    border: 2px solid black;
 }
 
 .container-tabell {
@@ -30,7 +29,6 @@ header {
     padding: 20px; /* Inre marginal */
     margin-right: 30px; /* Avstånd till tabellen */
     margin-bottom: 30px;
-    border: 2px solid black;
     font-size: 20px;
 }
 

@@ -1,17 +1,21 @@
-/* === Basinställningar === */
-header {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 10px;
-  }
-
 body {
     font-family: "Segoe UI", Arial, sans-serif;
     margin: 0;
     padding: 0;
     background-color: whitesmoke;
     min-height: 100%;
+   }
+/* === Basinställningar === */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;        /* Viktigt: tar upp hela bredden men ej mer */
 }
 
 a {
@@ -38,14 +42,7 @@ h2 {
 }
 
 /* === Header / Logotyp / Sök / Ikoner === */
-header {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: 10px;
-}
+
 
 .logo-container {
     display: flex;
@@ -77,27 +74,41 @@ header {
     flex-basis: 380px;  /* eller valfri maxbredd som passar */
   }
 
+.search-icons-wrapper {
+  display: flex;
+  align-items: center;
+}
+
 .search-icons-wrapper input {
-    padding: 10px 10px;
-    border-radius: 8px 0 0 8px;
-    border: 1px solid rgb(180, 172, 172);
-    width: 220px;
-    outline: none;
-  }
+  padding: 10px 0;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  width: 240px;
+  outline: none;
+  font-size: 15px;
+  background: transparent;
+  transition: border-color 0.3s ease;
+}
 
-  .search-icons-wrapper button {
-    padding: 10px 12px;
-    border-radius: 0 8px 8px 0;
-    border: 1px solid rgb(180, 172, 172);
-    cursor: pointer;
-    background: white;
-    outline: none;
-  }
+.search-icons-wrapper input:focus {
+  border-color: #020202; /* underline highlight */
+}
 
-  .search-icons-wrapper button:hover {
-      background: #f0f0f0; /* Light gray background on hover */
-      border-color: #999;
-    }
+.search-icons-wrapper button {
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  background: transparent;
+  cursor: pointer;
+  color: #555;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.search-icons-wrapper button:hover {
+  color: #080808;
+  border-color: #0b0b0b;
+}
 
 /* Ikoner i header */
 .search-icons-wrapper .icons {
@@ -171,6 +182,15 @@ nav ul {
 .text-container {
     order: 2;
 }
+
+.text-container h1 {
+    margin-bottom: 0.5rem; /* minskar avståndet under h1 */
+}
+
+.text-container h2 {
+    margin-top: 0; /* tar bort eventuell marginal ovanför h2 */
+}
+
 
 /* === Produkter === */
 .Products-title {
@@ -491,27 +511,7 @@ nav ul {
     flex-basis: 380px;  /* eller valfri maxbredd som passar */
   }
 
-.search-icons-wrapper input {
-    padding: 10px 10px;
-    border-radius: 8px 0 0 8px;
-    border: 1px solid rgb(180, 172, 172);
-    width: 220px;
-    outline: none;
-  }
 
-  .search-icons-wrapper button {
-    padding: 10px 12px;
-    border-radius: 0 8px 8px 0;
-    border: 1px solid rgb(180, 172, 172);
-    cursor: pointer;
-    background: white;
-    outline: none;
-  }
-
-  .search-icons-wrapper button:hover {
-      background: #f0f0f0; /* Light gray background on hover */
-      border-color: #999;
-    }
 
     /* === NAVIGATION === */
     nav {
@@ -784,7 +784,8 @@ nav ul {
         left: 50%;
         transform: translate(-50%, -50%); /* Flyttar tillbaka p-elemntet 50% av sin egen höjd + bredd*/
         font-weight: 600; 
-        font-size: 16px;
+        font-size: 25px;
+        color: #f8f6f6;
     }
 
     .side-info {
